@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: white;
+      color: black;
+      transition: 0.3s;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    .btn-danger {
+      background-color: #b30000;
+      color: white;
+    }
+
+    /* Mode Malam */
+    .dark-mode {
+      background-color: #222;
+      color: white;
+    }
+
+    .dark-mode .card {
+      background-color: #333;
+      color: white;
+      border: 1px solid #555;
+    }
+
+    /* CARD STYLE */
+    .card-container {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 20px;
+      width: 150px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: relative;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      color: red;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* FORM POPUP */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .form-popup {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      width: 300px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .form-popup input {
+      width: 90%;
+      padding: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .form-popup h3 {
+      margin-top: 0;
+    }
+
+    .dark-mode .form-popup {
+      background: #333;
+      color: white;
+    }
+
+    .bottom-btns {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Tugas 3 JavaScript</h2>
+  <button id="ModeMalam" class="btn btn-dark">🌙 Mode Malam</button>
+  <button id="TambahCard" class="btn btn-light">➕ Tambah Card</button>
+
+  <div class="card-container" id="cardContainer"></div>
+
+  <div class="bottom-btns">
+    <button id="TampilkanForm" class="btn btn-light">📋 Tampilkan Form</button>
+    <button id="CariKom" class="btn btn-light">🔍 Cari KOM Mahasiswa</button>
+  </div>
+
+  <!-- Pop Up -->
+  <div class="overlay" id="overlay">
+    <div class="form-popup">
+      <h3>Form Data</h3>
+      <input type="text" placeholder="Nama">
+      <input type="email" placeholder="Email">
+      <button id="TutupForm" class="btn btn-danger">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    let modeGelap = false;
+    let cardCount = 0;
+    const body = document.body;
+    const cardContainer = document.getElementById("cardContainer");
+    const btnMode = document.getElementById("ModeMalam");
+    const btnTambah = document.getElementById("TambahCard");
+    const overlay = document.getElementById("overlay");
+    const btnForm = document.getElementById("TampilkanForm");
+    const btnTutup = document.getElementById("TutupForm");
+    const btnCari = document.getElementById("CariKom");
+
+    // Mode Gelap //
+    btnMode.addEventListener("click", function() {
+      modeGelap = !modeGelap;
+      body.classList.toggle("dark-mode", modeGelap);
+      btnMode.textContent = modeGelap ? "☀️ Mode Terang" : "🌙 Mode Malam";
+    });
+
+    // Tambah Card //
+    btnTambah.addEventListener("click", function() {
+      cardCount++;
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <span class="delete-btn">❌</span>
+        <h4>Card ${cardCount}</h4>
+        <p>Ini card ke-${cardCount}</p>
+      `;
+      cardContainer.appendChild(card);
+
+      card.querySelector(".delete-btn").addEventListener("click", function() {
+        card.remove();
+      });
+    });
+
+    // Tampilkan Form //
+    btnForm.addEventListener("click", function() {
+      overlay.style.display = "flex";
+    });
+
+    // Tutup Form //
+    btnTutup.addEventListener("click", function() {
+      overlay.style.display = "none";
+    });
+
+    // Cari KOM Mahasiswa //
+    btnCari.addEventListener("click", function() {
+      const nim = prompt("Masukkan NIM Mahasiswa TI:");
+      if (nim) {
+        let kom;
+        const lastDigit = nim[nim.length - 1];
+        if (["0", "1", "4", "7"].includes(lastDigit)) {
+          kom = "A";
+        } else if (["2", "5", "8"].includes(lastDigit)) {
+          kom = "B";
+        } else {
+          kom = "C";
+        }
+        alert("NIM " + nim + " berada di KOM " + kom);
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
